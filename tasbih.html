@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>IMAAN Tasbih</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard">
+
+<h1>📿 Tasbih Counter</h1>
+
+<div class="info-card">
+
+<h2 id="count" class="tasbih-count">0</h2>
+
+<div class="beads">
+
+<div class="bead"></div>
+<div class="bead"></div>
+<div class="bead"></div>
+<div class="bead"></div>
+<div class="bead"></div>
+<div class="bead"></div>
+<div class="bead"></div>
+
+</div>
+
+<h3 id="zikr">SubhanAllah, Alhamdulillah, Allahu Akbar</h3>
+
+<br>
+
+<button class="btn" onclick="increaseCount()">
+📿 Tap Tasbih
+</button>
+
+<br><br>
+
+<button class="btn" onclick="resetCount()">
+🔄 Reset
+</button>
+
+</div>
+
+<br>
+
+<button class="btn" onclick="window.location.href='dashboard.html'">
+⬅ Back Dashboard
+</button>
+
+</div>
+
+<script>
+
+let count = localStorage.getItem("tasbihCount") || 0;
+
+document.getElementById("count").innerHTML = count;
+
+function increaseCount(){
+
+count++;
+
+document.getElementById("count").innerHTML = count;
+
+if(count <= 33){
+document.getElementById("zikr").innerHTML = "SubhanAllah";
+}
+else if(count <= 66){
+document.getElementById("zikr").innerHTML = "Alhamdulillah";
+}
+else{
+document.getElementById("zikr").innerHTML = "Allahu Akbar";
+}
+
+localStorage.setItem("tasbihCount", count);
+
+if(navigator.vibrate){
+navigator.vibrate(50);
+}
+
+}
+
+function resetCount(){
+
+count = 0;
+
+document.getElementById("count").innerHTML = count;
+
+document.getElementById("zikr").innerHTML = "SubhanAllah";
+
+localStorage.setItem("tasbihCount", 0);
+
+}
+
+</script>
+
+</body>
+</html>

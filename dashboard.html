@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>IMAAN Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard">
+
+<div class="hero-card">
+<h1 id="welcome">Assalamu Alaikum</h1>
+
+<p>May Allah Bless Your Day</p>
+
+</div>
+<h2>🕌 IMAAN</h2>
+
+</div>
+
+</div>
+<div class="top-grid">
+
+<div class="info-card">
+<h3>🌙 Hijri Date</h3>
+<p id="hijriDate"></p>
+</div>
+
+<div class="info-card">
+<h3>⏰ Upcoming Prayer</h3>
+<p id="nextPrayer">Loading...</p>
+</div>
+
+</div>
+
+<h3>🕌 Prayer Times</h3>
+
+<div class="prayer-card">
+    <span>Fajr</span>
+    <span>
+        <span id="fajr"></span>
+        <button class="azan-btn" onclick="playFajr()">🔊</button>
+    </span>
+</div>
+
+<div class="prayer-card">
+    <span>Dhuhr</span>
+    <span>
+        <span id="dhuhr"></span>
+        <button class="azan-btn" onclick="playNormal()">🔊</button>
+    </span>
+</div>
+
+<div class="prayer-card">
+    <span>Asr</span>
+    <span>
+        <span id="asr"></span>
+        <button class="azan-btn" onclick="playNormal()">🔊</button>
+    </span>
+</div>
+
+<div class="prayer-card">
+    <span>Maghrib</span>
+    <span>
+        <span id="maghrib"></span>
+        <button class="azan-btn" onclick="playNormal()">🔊</button>
+    </span>
+</div>
+
+<div class="prayer-card">
+    <span>Isha</span>
+    <span>
+        <span id="isha"></span>
+        <button class="azan-btn" onclick="playNormal()">🔊</button>
+    </span>
+</div>
+<div class="three-cards">
+
+<div class="card">
+<h2>📖 Daily Ayah</h2>
+
+<p id="dailyAyah">
+Loading Ayah...
+</p>
+
+</div>
+<div class="card">
+<h2>🤲 Daily Dua</h2>
+
+<p id="duaArabic">
+Loading Dua...
+</p>
+
+<br>
+
+<p id="duaEnglish">
+Loading Translation...
+</p>
+
+</div>
+
+<div class="card">
+<h2>❤️ Name of Allah Today</h2>
+
+<h3 id="allahName">Loading...</h3>
+
+<p id="allahMeaning">Loading...</p>
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>📚 Hadith of the Day</h2>
+
+<p id="dailyHadith">
+Loading Hadith...
+</p>
+
+</div>
+<div class="info-card">
+
+<h3>📿 Prayer Tracker</h3>
+
+<p><input type="checkbox" id="fajrCheck"> Fajr</p><br>
+
+<p><input type="checkbox" id="dhuhrCheck"> Dhuhr</p><br>
+
+<p><input type="checkbox" id="asrCheck"> Asr</p><br>
+
+<p><input type="checkbox" id="maghribCheck"> Maghrib</p><br>
+
+<p><input type="checkbox" id="ishaCheck"> Isha</p>
+
+</div>
+
+<h2 style="margin-top:30px;margin-bottom:15px;">
+⚡ Quick Features
+</h2>
+
+<div class="feature-grid">
+
+<div class="feature" onclick="window.location.href='quran.html'">
+📖<br><br>Quran
+</div>
+
+<div class="feature" onclick="window.location.href='qibla.html'">
+🧭<br><br>Qibla
+</div>
+
+<div class="feature" onclick="window.location.href='tasbih.html'">
+📿<br><br>Tasbih
+</div>
+
+<div class="feature" onclick="window.location.href='duas.html'">
+🤲<br><br>Duas
+</div>
+
+<div class="feature" onclick="window.location.href='mosques.html'">
+🕌<br><br>Mosques
+</div>
+
+<div class="feature" onclick="window.location.href='hajj.html'">
+🕋<br><br>Hajj
+</div>
+
+<div class="feature" onclick="window.location.href='umrah.html'">
+🕋<br><br>Umrah
+</div>
+
+<div class="feature" onclick="window.location.href='thoughts.html'">
+💡<br><br>Thoughts
+</div>
+
+</div>
+
+<div class="footer">
+
+<h3>LIGHTS OF IMAAN</h3>
+
+<p>Version 1.0</p>
+
+</div>
+
+</div>
+<script>
+
+let name = localStorage.getItem("userName");
+
+if(name){
+    document.getElementById("welcome").innerHTML =
+    "Assalamu Alaikum " + name;
+}else{
+    document.getElementById("welcome").innerHTML =
+    "Assalamu Alaikum";
+}
+
+const today = new Intl.DateTimeFormat(
+'en-TN-u-ca-islamic',
+{
+day:'numeric',
+month:'long',
+year:'numeric'
+}
+).format(new Date());
+
+document.getElementById("hijriDate").innerHTML = today;
+
+async function loadPrayerTimes(){
+
+try{
+
+const city = "Nellore";
+const country = "India";
+
+const response = await fetch(
+`https://api.aladhan.com/v1/timingsByCity?city=${city}&country=${country}&method=2`
+);
+
+const data = await response.json();
+
+const timings = data.data.timings;
+
+document.getElementById("fajr").innerHTML = timings.Fajr;
+document.getElementById("dhuhr").innerHTML = timings.Dhuhr;
+document.getElementById("asr").innerHTML = timings.Asr;
+document.getElementById("maghrib").innerHTML = timings.Maghrib;
+document.getElementById("isha").innerHTML = timings.Isha;
+const now = new Date();
+
+const prayers = [
+["Fajr", timings.Fajr],
+["Dhuhr", timings.Dhuhr],
+["Asr", timings.Asr],
+["Maghrib", timings.Maghrib],
+["Isha", timings.Isha]
+];
+
+let upcoming = "Fajr - " + timings.Fajr;
+
+for(let i=0; i<prayers.length; i++){
+
+let prayerTime = prayers[i][1].split(":");
+
+let prayerDate = new Date();
+
+prayerDate.setHours(
+parseInt(prayerTime[0]),
+parseInt(prayerTime[1]),
+0
+);
+
+if(prayerDate > now){
+
+upcoming =
+prayers[i][0] + " - " + prayers[i][1];
+
+break;
+
+}
+
+}
+
+document.getElementById("nextPrayer").innerHTML =
+upcoming;
+
+}catch(error){
+
+console.log(error);
+
+}
+
+
+}
+loadPrayerTimes();
+const ayahs = [
+"So remember Me; I will remember you. (2:152)",
+
+"Indeed Allah is with the patient. (2:153)",
+
+"Verily, with hardship comes ease. (94:6)"
+
+];
+
+const ayahIndex =
+new Date().getDate() % ayahs.length;
+
+document.getElementById("dailyAyah").innerHTML =
+ayahs[ayahIndex];
+const duas = [
+
+{
+arabic:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً",
+english:"Our Lord, grant us good in this world and good in the Hereafter."
+},
+
+{
+arabic:"رَّبِّ زِدْنِي عِلْمًا",
+english:"My Lord, increase me in knowledge."
+},
+
+{
+arabic:"رَبِّ اشْرَحْ لِي صَدْرِي",
+english:"My Lord, expand for me my chest."
+}
+
+];
+
+const duaIndex =
+new Date().getDate() % duas.length;
+
+document.getElementById("duaArabic").innerHTML =
+duas[duaIndex].arabic;
+
+document.getElementById("duaEnglish").innerHTML =
+duas[duaIndex].english;
+const names = [
+
+{
+name:"Ar-Rahman",
+meaning:"The Most Merciful"
+},
+
+{
+name:"Ar-Raheem",
+meaning:"The Most Compassionate"
+},
+
+{
+name:"Al-Malik",
+meaning:"The King"
+},
+
+{
+name:"Al-Quddus",
+meaning:"The Most Holy"
+},
+
+{
+name:"As-Salam",
+meaning:"The Source of Peace"
+}
+
+];
+
+const nameIndex =
+new Date().getDate() % names.length;
+
+document.getElementById("allahName").innerHTML =
+names[nameIndex].name;
+
+document.getElementById("allahMeaning").innerHTML =
+names[nameIndex].meaning;
+const hadiths = [
+
+"The best among you are those who learn the Quran and teach it. (Bukhari)",
+
+"Actions are judged by intentions. (Bukhari & Muslim)",
+
+"The strong believer is better and more beloved to Allah. (Muslim)",
+
+"Whoever shows mercy will be shown mercy by Allah. (Tirmidhi)",
+
+"The best of people are those who benefit others. (Tabarani)"
+
+];
+
+const hadithIndex =
+new Date().getDate() % hadiths.length;
+
+document.getElementById("dailyHadith").innerHTML =
+hadiths[hadithIndex];
+const prayersTracker = [
+"fajrCheck",
+"dhuhrCheck",
+"asrCheck",
+"maghribCheck",
+"ishaCheck"
+];
+
+prayersTracker.forEach(id => {
+
+const box = document.getElementById(id);
+
+if(localStorage.getItem(id) === "true"){
+box.checked = true;
+}
+
+box.addEventListener("change", () => {
+
+localStorage.setItem(
+id,
+box.checked
+);
+
+});
+
+});
+</script>
+<script src="azan.js"></script>
+</body>
+
+</html>  
+
+
+
+
+
+

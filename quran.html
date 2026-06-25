@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>IMAAN Quran</title>
+
+<style>
+
+body{
+    background:#121212;
+    color:white;
+    font-family:Arial,sans-serif;
+    margin:0;
+    padding:20px;
+}
+
+.back-btn{
+    display:inline-block;
+    background:#0F8B4C;
+    color:white;
+    padding:10px 15px;
+    border-radius:10px;
+    text-decoration:none;
+    margin-bottom:20px;
+}
+
+.header{
+    background:#0F8B4C;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.search{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    margin-bottom:20px;
+    font-size:16px;
+}
+
+.surah{
+    background:#1E1E1E;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:10px;
+    cursor:pointer;
+}
+
+.surah:hover{
+    background:#0F8B4C;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<a href="dashboard.html" class="back-btn">
+⬅ Back to Dashboard
+</a>
+
+<div class="header">
+
+<h1>📖 Holy Quran</h1>
+
+<p>📖 114 Surahs of the Holy Quran</p>
+
+<h2 style="margin-top:10px;">
+Total Surahs: 114
+</h2>
+
+</div>
+<script>
+function searchSurah(){
+
+let input =
+document.getElementById("searchInput")
+.value.toLowerCase();
+
+let surahs =
+document.querySelectorAll(".surah-item");
+
+surahs.forEach(item=>{
+
+if(
+item.innerText.toLowerCase().includes(input)
+){
+item.style.display="block";
+}else{
+item.style.display="none";
+}
+
+});
+
+}
+</script>
+<input
+type="text"
+id="search"
+class="search"
+placeholder="🔍 Search Surah Name..."
+onkeyup="searchSurah()">
+
+<div id="surahList">
+
+<div class="surah" onclick="window.location.href='fatihah.html'">
+📖<br><br>1. Al-Fatihah
+</div>
+<div class="surah" onclick="window.location.href='baqarah.html'">
+📖<br><br>2. Al-Baqarah
+</div>
+<div class="surah">3. Aal-Imran</div>
+<div class="surah">4. An-Nisa</div>
+<div class="surah">5. Al-Ma'idah</div>
+<div class="surah">6. Al-An'am</div>
+<div class="surah">7. Al-A'raf</div>
+<div class="surah">8. Al-Anfal</div>
+<div class="surah">9. At-Tawbah</div>
+<div class="surah">10. Yunus</div>
+<div class="surah">11. Hud</div>
+<div class="surah">12. Yusuf</div>
+<div class="surah">13. Ar-Ra'd</div>
+<div class="surah">14. Ibrahim</div>
+<div class="surah">15. Al-Hijr</div>
+<div class="surah">16. An-Nahl</div>
+<div class="surah">17. Al-Isra</div>
+<div class="surah">18. Al-Kahf</div>
+<div class="surah">19. Maryam</div>
+<div class="surah">20. Ta-Ha</div>
+<div class="surah">21. Al-Anbiya</div>
+<div class="surah">22. Al-Hajj</div>
+<div class="surah">23. Al-Mu'minun</div>
+<div class="surah">24. An-Nur</div>
+<div class="surah">25. Al-Furqan</div>
+<div class="surah">26. Ash-Shu'ara</div>
+<div class="surah">27. An-Naml</div>
+<div class="surah">28. Al-Qasas</div>
+<div class="surah">29. Al-Ankabut</div>
+<div class="surah">30. Ar-Rum</div>
+<div class="surah">31. Luqman</div>
+<div class="surah">32. As-Sajdah</div>
+<div class="surah">33. Al-Ahzab</div>
+<div class="surah">34. Saba</div>
+<div class="surah">35. Fatir</div>
+<div class="surah">36. Ya-Sin</div>
+<div class="surah">37. As-Saffat</div>
+<div class="surah">38. Sad</div>
+<div class="surah">39. Az-Zumar</div>
+<div class="surah">40. Ghafir</div>
+<div class="surah">41. Fussilat</div>
+<div class="surah">42. Ash-Shura</div>
+<div class="surah">43. Az-Zukhruf</div>
+<div class="surah">44. Ad-Dukhan</div>
+<div class="surah">45. Al-Jathiyah</div>
+<div class="surah">46. Al-Ahqaf</div>
+<div class="surah">47. Muhammad</div>
+<div class="surah">48. Al-Fath</div>
+<div class="surah">49. Al-Hujurat</div>
+<div class="surah">50. Qaf</div>
+<div class="surah">51. Adh-Dhariyat</div>
+<div class="surah">52. At-Tur</div>
+<div class="surah">53. An-Najm</div>
+<div class="surah">54. Al-Qamar</div>
+<div class="surah">55. Ar-Rahman</div>
+<div class="surah">56. Al-Waqi'ah</div>
+<div class="surah">57. Al-Hadid</div>
+<div class="surah">58. Al-Mujadila</div>
+<div class="surah">59. Al-Hashr</div>
+<div class="surah">60. Al-Mumtahanah</div>
+<div class="surah">61. As-Saff</div>
+<div class="surah">62. Al-Jumu'ah</div>
+<div class="surah">63. Al-Munafiqun</div>
+<div class="surah">64. At-Taghabun</div>
+<div class="surah">65. At-Talaq</div>
+<div class="surah">66. At-Tahrim</div>
+<div class="surah">67. Al-Mulk</div>
+<div class="surah">68. Al-Qalam</div>
+<div class="surah">69. Al-Haqqah</div>
+<div class="surah">70. Al-Ma'arij</div>
+<div class="surah">71. Nuh</div>
+<div class="surah">72. Al-Jinn</div>
+<div class="surah">73. Al-Muzzammil</div>
+<div class="surah">74. Al-Muddaththir</div>
+<div class="surah">75. Al-Qiyamah</div>
+<div class="surah">76. Al-Insan</div>
+<div class="surah">77. Al-Mursalat</div>
+<div class="surah">78. An-Naba</div>
+<div class="surah">79. An-Nazi'at</div>
+<div class="surah">80. Abasa</div>
+<div class="surah">81. At-Takwir</div>
+<div class="surah">82. Al-Infitar</div>
+<div class="surah">83. Al-Mutaffifin</div>
+<div class="surah">84. Al-Inshiqaq</div>
+<div class="surah">85. Al-Buruj</div>
+<div class="surah">86. At-Tariq</div>
+<div class="surah">87. Al-A'la</div>
+<div class="surah">88. Al-Ghashiyah</div>
+<div class="surah">89. Al-Fajr</div>
+<div class="surah">90. Al-Balad</div>
+<div class="surah">91. Ash-Shams</div>
+<div class="surah">92. Al-Layl</div>
+<div class="surah">93. Ad-Duha</div>
+<div class="surah">94. Ash-Sharh</div>
+<div class="surah">95. At-Tin</div>
+<div class="surah">96. Al-Alaq</div>
+<div class="surah">97. Al-Qadr</div>
+<div class="surah">98. Al-Bayyinah</div>
+<div class="surah">99. Az-Zalzalah</div>
+<div class="surah">100. Al-Adiyat</div>
+<div class="surah">101. Al-Qari'ah</div>
+<div class="surah">102. At-Takathur</div>
+<div class="surah">103. Al-Asr</div>
+<div class="surah">104. Al-Humazah</div>
+<div class="surah">105. Al-Fil</div>
+<div class="surah">106. Quraysh</div>
+<div class="surah">107. Al-Ma'un</div>
+<div class="surah">108. Al-Kawthar</div>
+<div class="surah">109. Al-Kafirun</div>
+<div class="surah">110. An-Nasr</div>
+<div class="surah">111. Al-Masad</div>
+<div class="surah"
+onclick="window.location.href='ikhlas.html'">
+📖<br><br>112. Al-Ikhlas
+</div>
+
+<div class="surah"
+onclick="window.location.href='falaq.html'">
+📖<br><br>113. Al-Falaq
+</div>
+
+<div class="surah"
+onclick="window.location.href='nas.html'">
+📖<br><br>114. An-Nas
+</div>
+
+</div>
+
+<script>
+function searchSurah() {
+let input = document.getElementById("search").value.toLowerCase();
+let surahs = document.getElementsByClassName("surah");
+
+for(let i=0;i<surahs.length;i++){
+let text = surahs[i].innerText.toLowerCase();
+
+if(text.includes(input)){
+surahs[i].style.display = "";
+}else{
+surahs[i].style.display = "none";
+}
+}
+}
+</script>
+
+</body>
+</html>

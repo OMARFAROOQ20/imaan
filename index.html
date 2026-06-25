@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>IMAAN Login</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="login-page">
+
+<div class="login-card">
+
+<h1>🕌 IMAAN</h1>
+
+<p class="subtitle">Light of Faith</p>
+
+<h2>Assalamu Alaikum</h2>
+
+<input
+type="text"
+id="name"
+placeholder="Enter Your Name">
+
+<input
+type="email"
+id="email"
+placeholder="Enter Email">
+
+<button
+class="btn"
+onclick="loginUser()">
+Login
+</button>
+<br><br>
+
+<button
+class="btn"
+onclick="googleLogin()">
+🔵 Continue with Google
+</button>
+</div>
+
+<script src="script.js"></script>
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+
+import {
+getAuth,
+GoogleAuthProvider,
+signInWithPopup
+} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyCpQmkcfyz88SytpYhRi9qj5EFN5osvsyc",
+authDomain: "imaan-b3aaa.firebaseapp.com",
+projectId: "imaan-b3aaa",
+storageBucket: "imaan-b3aaa.firebasestorage.app",
+messagingSenderId: "444027545859",
+appId: "1:444027545859:web:8b05950b4b9a3091c82136"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+window.googleLogin = function(){
+
+const provider = new GoogleAuthProvider();
+
+signInWithPopup(auth, provider)
+.then((result)=>{
+
+localStorage.setItem(
+"userName",
+result.user.displayName
+);
+
+window.location.href="dashboard.html";
+
+});
+
+}
+
+</script>
+
+</body>
+
+</html>
+
+
+
+   

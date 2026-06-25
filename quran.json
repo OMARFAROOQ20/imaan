@@ -1,0 +1,29 @@
+{
+  "surahs": [
+    {
+      "id": 1,
+      "name": "Al-Fatihah",
+      "arabic": "الفاتحة"
+    },
+    {
+      "id": 2,
+      "name": "Al-Baqarah",
+      "arabic": "البقرة"
+    },
+    {
+      "id": 3,
+      "name": "Aal-Imran",
+      "arabic": "آل عمران"
+    },
+    {
+      "id": 4,
+      "name": "An-Nisa",
+      "arabic": "النساء"
+    },
+    {
+      "id": 5,
+      "name": "Al-Ma'idah",
+      "arabic": "المائدة"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>IMAAN Qibla</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard">
+
+<h1>🧭 Qibla Direction</h1>
+
+<div class="info-card">
+
+<h2>🕋 Kaaba Direction</h2>
+
+<br>
+
+<div class="compass-container">
+
+<div id="compass">
+🧭
+</div>
+
+<p id="direction">
+Loading Location...
+</p>
+
+</div>
+
+<h2 style="text-align:center;">
+Qibla Direction
+</h2>
+
+<br>
+
+<p style="text-align:center;">
+Real Compass & Location Detection
+Coming Soon
+</p>
+
+</div>
+
+<br>
+
+<button
+class="btn"
+onclick="window.location.href='dashboard.html'">
+⬅ Back Dashboard
+</button>
+
+</div>
+<script>
+
+const kaabaLat = 21.4225;
+const kaabaLon = 39.8262;
+
+function getQiblaDirection(lat, lon){
+
+const dLon = (kaabaLon - lon) * Math.PI / 180;
+
+const lat1 = lat * Math.PI / 180;
+const lat2 = kaabaLat * Math.PI / 180;
+
+const y = Math.sin(dLon);
+
+const x =
+Math.cos(lat1) * Math.tan(lat2) -
+Math.sin(lat1) * Math.cos(dLon);
+
+let bearing =
+Math.atan2(y, x) * 180 / Math.PI;
+
+bearing = (bearing + 360) % 360;
+
+return bearing;
+}
+
+navigator.geolocation.getCurrentPosition(
+
+(position)=>{
+
+const lat = position.coords.latitude;
+const lon = position.coords.longitude;
+
+const qiblaAngle =
+getQiblaDirection(lat, lon);
+
+document.getElementById("direction").innerHTML =
+"Qibla Angle: " + Math.round(qiblaAngle) + "°";
+
+document.getElementById("compass").style.transform =
+`rotate(${qiblaAngle}deg)`;
+
+},
+
+()=>{
+
+document.getElementById("direction").innerHTML =
+"Please Allow Location Access";
+
+}
+
+);
+
+</script>
+</body>
+</html>

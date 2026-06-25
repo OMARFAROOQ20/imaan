@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="splash">
+
+<h2>Assalamu Alaikum</h2>
+
+<br>
+
+<input type="text" id="name" placeholder="Enter Name">
+
+<br><br>
+
+<input type="email" id="email" placeholder="Enter Email">
+
+<br><br>
+
+<button onclick="loginUser()">
+Login
+</button>
+
+</div>
+
+<script>
+function loginUser(){
+
+let name=document.getElementById("name").value;
+
+localStorage.setItem("userName",name);
+
+window.location.href="dashboard.html";
+
+}
+</script>
+
+</body>
+</html>
